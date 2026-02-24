@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for shopping with Saadgi Outfits! Your order has been placed successfully. We will contact you soon for confirmation.">
+    <title>Order Confirmation - Saadgi Outfits</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Saadgi Outfits Logo">
+                Saadgi Outfits
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative cart-badge" href="cart.html">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                            <span id="cartBadge" class="badge bg-danger" style="display: none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Success Message -->
+                    <div class="order-confirmation">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h1 class="mb-3">Order Placed Successfully!</h1>
+                        <p class="lead text-muted mb-4">Thank you for shopping with Saadgi Outfits</p>
+                        <p class="mb-4">We've received your order and will process it shortly. You'll receive a confirmation email with your order details.</p>
+                        
+                        <!-- Order Number -->
+                        <div class="alert alert-success border-0 mb-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-6 text-center text-md-start">
+                                    <h5 class="mb-0">Order Number:</h5>
+                                    <h3 class="text-gold mb-0" id="orderNumber">Loading...</h3>
+                                </div>
+                                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                                    <button class="btn btn-outline-success" onclick="window.print()">
+                                        <i class="fas fa-print me-2"></i>Print Receipt
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Details -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-light-gold border-0">
+                            <h5 class="mb-0"><i class="fas fa-box me-2 text-gold"></i>Order Details</h5>
+                        </div>
+                        <div class="card-body" id="orderDetails">
+                            <!-- Order details will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-light-gold border-0">
+                            <h5 class="mb-0"><i class="fas fa-truck me-2 text-gold"></i>Shipping Information</h5>
+                        </div>
+                        <div class="card-body" id="shippingInfo">
+                            <!-- Shipping info will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-light-gold border-0">
+                            <h5 class="mb-0"><i class="fas fa-receipt me-2 text-gold"></i>Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="orderItems">
+                                <!-- Order items will be loaded dynamically -->
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-6 text-end fw-bold">Subtotal:</div>
+                                <div class="col-6 text-end" id="confirmSubtotal">Rs. 0</div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-6 text-end fw-bold">Shipping:</div>
+                                <div class="col-6 text-end" id="confirmShipping">Rs. 0</div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-6 text-end fw-bold h5">Total:</div>
+                                <div class="col-6 text-end text-gold fw-bold h5" id="confirmTotal">Rs. 0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What's Next -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-light-gold border-0">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2 text-gold"></i>What Happens Next?</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-4 text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-check-circle fa-3x text-gold"></i>
+                                    </div>
+                                    <h6>Order Confirmation</h6>
+                                    <p class="text-muted small">You'll receive an email confirmation with your order details</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-box-open fa-3x text-gold"></i>
+                                    </div>
+                                    <h6>Processing</h6>
+                                    <p class="text-muted small">We'll prepare your order for shipment within 1-2 business days</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-shipping-fast fa-3x text-gold"></i>
+                                    </div>
+                                    <h6>Delivery</h6>
+                                    <p class="text-muted small">Your order will be delivered in 2-5 business days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center">
+                        <a href="products.html" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+                        </a>
+                        <a href="index.html" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                    </div>
+
+                    <!-- Contact Support -->
+                    <div class="text-center mt-5 p-4 bg-light-gold rounded">
+                        <h6>Need Help?</h6>
+                        <p class="mb-3">If you have any questions about your order, please contact us:</p>
+                        <div class="d-flex justify-content-center gap-4 flex-wrap">
+                            <a href="tel:+923001234567" class="text-decoration-none">
+                                <i class="fas fa-phone text-gold me-2"></i>+92 334 3837501
+                            </a>
+                            <a href="mailto:saadgioutfits@gmail.com" class="text-decoration-none">
+                                <i class="fas fa-envelope text-gold me-2"></i>Saadgioutfitsbk@gmail.com
+                            </a>
+                            <a href="https://wa.me/923343837501" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>About Saadgi Outfits</h5>
+                    <p>Your trusted destination for premium Pakistani clothing. We bring you the finest collection of traditional and modern wear with quality and affordability.</p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com/profile.php?id=61585533022413" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/saadgi_outfitz/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://api.whatsapp.com/send?phone=%2B923142084087&fbclid=IwY2xjawQJEc1leHRuA2FlbQIxMABicmlkETJLbXJRaldLS1BYdnd2alg5c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHi1BFeI-HkAW9BCexXpXziDJEhV9xa0t872sVIlHhSKHFwoISWnfcrqcjRWJ_aem_g16ZockEUnye2ZvVY18jZg" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="products.html">Products</a></li>
+                        <li class="mb-2"><a href="cart.html">Cart</a></li>
+                        <li class="mb-2"><a href="checkout.html">Checkout</a></li>
+                    </ul>
+                </div>
+            
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Karachi, Pakistan</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i>saadgioutfits@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--primary-gold);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0" style="text-align: center; margin-left: 380px; width: 300px;">&copy; 2026 Saadgi Outfits. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Flowbite JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
+    
+    <!-- Main JS -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Confirmation Page JS -->
+    <script>
+        function formatPrice(price) {
+            return `Rs. ${price.toLocaleString('en-PK')}`;
+        }
+
+        // Load order details
+        document.addEventListener('DOMContentLoaded', function() {
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+
+            if (!lastOrder) {
+                // No order found, redirect to home
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Display order number
+            document.getElementById('orderNumber').textContent = lastOrder.orderNumber;
+
+            // Display order items
+            const orderItemsHtml = lastOrder.orderItems.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                    <div class="d-flex align-items-center">
+                        <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" class="me-3">
+                        <div>
+                            <h6 class="mb-1">${item.name}</h6>
+                            <small class="text-muted">Size: ${item.size} | Quantity: ${item.quantity}</small>
+                            <div class="text-gold fw-bold">${formatPrice(item.price)} each</div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <h6 class="text-gold mb-0">${formatPrice(item.price * item.quantity)}</h6>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('orderItems').innerHTML = orderItemsHtml;
+
+            // Display order details
+            const paymentMethodText = lastOrder.paymentMethod === 'card' ? 'Credit/Debit Card' : 'Cash on Delivery';
+            document.getElementById('orderDetails').innerHTML = `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Order Date</p>
+                        <p class="mb-0 fw-bold">${new Date(lastOrder.orderDate).toLocaleDateString('en-PK', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Payment Method</p>
+                        <p class="mb-0 fw-bold">${paymentMethodText}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Order Status</p>
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Email</p>
+                        <p class="mb-0 fw-bold">${lastOrder.email}</p>
+                    </div>
+                </div>
+            `;
+
+            // Display shipping information
+            document.getElementById('shippingInfo').innerHTML = `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Full Name</p>
+                        <p class="mb-0 fw-bold">${lastOrder.fullName}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">Phone Number</p>
+                        <p class="mb-0 fw-bold">${lastOrder.phone}</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="mb-1 text-muted small">Delivery Address</p>
+                        <p class="mb-0 fw-bold">${lastOrder.address}</p>
+                        <p class="mb-0 fw-bold">${lastOrder.city}${lastOrder.postalCode ? ', ' + lastOrder.postalCode : ''}</p>
+                    </div>
+                    ${lastOrder.orderNotes ? `
+                        <div class="col-12">
+                            <p class="mb-1 text-muted small">Order Notes</p>
+                            <p class="mb-0">${lastOrder.orderNotes}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Display order summary
+            document.getElementById('confirmSubtotal').textContent = formatPrice(lastOrder.totals.subtotal);
+            document.getElementById('confirmShipping').textContent = lastOrder.totals.shipping === 0 ? 'FREE' : formatPrice(lastOrder.totals.shipping);
+            document.getElementById('confirmTotal').textContent = formatPrice(lastOrder.totals.total);
+
+            // Send confirmation email (simulated)
+            console.log('Order confirmed:', lastOrder);
+        });
+    </script>
+</body>
+</html>
